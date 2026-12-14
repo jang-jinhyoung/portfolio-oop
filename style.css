@@ -252,3 +252,87 @@ p {
     margin-top: 20px;
   }
 }
+
+/* ---- OOP 개선으로 추가된 부분 ---- */
+
+/* 접고 펼 수 있는 섹션 제목 */
+.section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.section-toggle::after {
+  content: "▾";
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.section-toggle[aria-expanded="false"]::after {
+  content: "▸";
+}
+
+.section-toggle:focus-visible,
+.filters input:focus-visible,
+.filters select:focus-visible,
+.reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 과목 필터 */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.filters input,
+.filters select,
+.reset {
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.filters input {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.reset {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.reset:hover {
+  color: var(--ink);
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding: 9px 0;
+}
+
+[hidden] {
+  display: none !important;
+}

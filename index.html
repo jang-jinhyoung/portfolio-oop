@@ -23,7 +23,7 @@
       <p class="affiliation">한국외국어대학교 글로벌캠퍼스<br>컴퓨터공학부 2학년 2학기</p>
       <ul class="contact">
         <li><a href="mailto:wlsgud040821@hufs.ac.kr">wlsgud040821@hufs.ac.kr</a></li>
-        <li><a href="https://github.com/202302431jangjinhyoung" target="_blank" rel="noopener">github.com/202302431jangjinhyoung</a></li>
+        <li id="github-contact" hidden><a id="github-link" href="https://github.com/" target="_blank" rel="noopener">github.com</a></li>
       </ul>
     </aside>
 
@@ -39,22 +39,19 @@
       </section>
 
       <section id="courses">
-        <h2>수강 과목</h2>
-
-        <h3>수강 중</h3>
-        <ul class="course-list">
-          <li><span>웹 프로그래밍</span><span class="tag">전공</span></li>
-          <li><span>알고리즘</span><span class="tag">전공</span></li>
-          <li><span>객체지향프로그래밍</span><span class="tag">전공</span></li>
-          <li><span>기초미적분학2</span><span class="tag">교양</span></li>
-        </ul>
-
-        <h3>수강 완료</h3>
-        <ul class="course-list">
-          <li><span>자료구조</span><span class="tag">전공</span></li>
-          <li><span>웹 디자인</span><span class="tag">교양</span></li>
-          <li><span>기초미적분학1</span><span class="tag">교양</span></li>
-        </ul>
+        <h2><button type="button" class="section-toggle" id="courses-toggle" aria-expanded="true" aria-controls="courses-body">수강 과목</button></h2>
+        <div id="courses-body">
+          <div class="filters" role="search" aria-label="수강 과목 필터">
+            <input type="search" id="course-query" placeholder="과목 검색" aria-label="과목 검색">
+            <select id="course-status" aria-label="수강 상태"><option value="">전체 상태</option></select>
+            <select id="course-category" aria-label="구분"><option value="">전체 구분</option></select>
+            <button type="button" id="course-reset" class="reset">초기화</button>
+          </div>
+          <p id="course-count" class="count" aria-live="polite"></p>
+          <div id="course-results">
+            <noscript><p class="empty">과목 목록을 보려면 JavaScript가 필요합니다.</p></noscript>
+          </div>
+        </div>
       </section>
 
       <section id="skills">
@@ -63,25 +60,27 @@
       </section>
 
       <section id="projects">
-        <h2>수업 과제</h2>
-        <ul class="project-list">
-          <li>
-            <a href="projects/club/index.html">동아리 홍보 사이트</a>
-            <p>수업 과제로 제작한 동아리 홍보용 웹 사이트입니다.</p>
-          </li>
-          <li>
-            <a href="projects/hometown/index.html">My Hometown 소개 사이트</a>
-            <p>수업 과제로 제작한 고향 소개 웹 사이트입니다.</p>
-          </li>
-        </ul>
+        <h2><button type="button" class="section-toggle" id="projects-toggle" aria-expanded="true" aria-controls="projects-body">수업 과제</button></h2>
+        <div id="projects-body">
+          <div id="project-results">
+            <noscript><p class="empty">수업 과제 목록을 보려면 JavaScript가 필요합니다.</p></noscript>
+          </div>
+        </div>
       </section>
 
       <section id="activities">
-        <h2>진행 중인 활동</h2>
-        <p>교내 바이브 코딩 대회에 참여하고 있습니다.</p>
+        <h2>활동 경험</h2>
+        <p>교내 바이브 코딩 대회에 참가했습니다.</p>
       </section>
     </main>
 
   </div>
+  <script src="js/model.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/page.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
